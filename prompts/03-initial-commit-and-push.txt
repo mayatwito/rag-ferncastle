@@ -1,0 +1,83 @@
+Continue working on Homework 8: Ferncastle Support Bot \- RAG Meets the Orders Database.\
+\
+The previous Git repository setup report has been reviewed and approved.\
+\
+The local repository is initialized on branch main, and origin is configured as:\
+https\://github.com/mayatwito/rag-ferncastle.git\
+\
+The GitHub repository must remain private during development.\
+\
+Your current task is to safely create the initial commit and push it to GitHub.\
+\
+1\. Pre-commit verification\
+&#x20;   \- Verify the repository root, current branch, Git status, and remote URL.\
+&#x20;   \- Verify that no unexpected changes have occurred since the previous inspection.\
+&#x20;   \- Verify that the remote repository is accessible and empty.\
+&#x20;   \- If authentication is required, use the standard Git authentication mechanism.\
+&#x20;   \- If the remote contains unexpected commits or branches, stop and report the issue.\
+\
+2\. Protect local homework instructions\
+&#x20;   \- Add the following exact file to .gitignore:\
+&#x20;     /AI_Agents_Homework_RAG_Ferncastle.pdf\
+&#x20;   \- Preserve all existing ignore rules.\
+&#x20;   \- Keep the original PDF unchanged and available locally.\
+&#x20;   \- Do not upload the homework instructions PDF.\
+\
+3\. Prompt documentation\
+&#x20;   Save this exact prompt verbatim in:\
+&#x20;   prompts/03-initial-commit-and-push.txt\
+\
+4\. Security verification\
+&#x20;   \- Recheck all files proposed for the initial commit for exposed credentials and unexpected sensitive content.\
+&#x20;   \- Verify that the supplied customer and order datasets are fictional, based on the homework materials.\
+&#x20;   \- Preserve the malicious customer note required for test T15.\
+&#x20;   \- Never print secret values.\
+&#x20;   \- Stop if any unresolved security or privacy concern is detected.\
+\
+5\. Stage only the following approved files:\
+&#x20;   \- .gitignore\
+&#x20;   \- Ferncastle_Home_Policy.pdf\
+&#x20;   \- data/customers.csv\
+&#x20;   \- data/products.csv\
+&#x20;   \- data/orders.csv\
+&#x20;   \- data/order_items.csv\
+&#x20;   \- data/ferncastle_seed.sql\
+&#x20;   \- prompts/01-project-inspection.txt\
+&#x20;   \- prompts/02-git-repository-setup.txt\
+&#x20;   \- prompts/03-initial-commit-and-push.txt\
+\
+&#x20;   Do not use git add . or git add -A.\
+\
+&#x20;   Verify the staged file list before committing.\
+&#x20;   Confirm that exactly these ten files are staged.\
+\
+6\. Create the initial commit with the following message:\
+\
+&#x20;   chore: initialize Ferncastle homework project and secure Git configuration\
+\
+7\. Push the main branch to origin and configure its upstream tracking branch.\
+\
+&#x20;   Do not force-push.\
+&#x20;   Do not overwrite remote history.\
+&#x20;   Do not bypass security checks.\
+\
+8\. Post-push verification\
+&#x20;   \- Verify that the local commit exists on origin/main.\
+&#x20;   \- Report the commit hash.\
+&#x20;   \- Report the committed file list.\
+&#x20;   \- Report the final Git status.\
+&#x20;   \- Confirm that the homework instructions PDF was not uploaded.\
+&#x20;   \- Report whether repository visibility could be independently verified.\
+&#x20;   \- Clearly distinguish verified results from assumptions.\
+\
+Restrictions:\
+\- Do not implement the chatbot or RAG pipeline yet.\
+\- Do not create implementation notebooks.\
+\- Do not modify original source files.\
+\- Do not connect to Supabase or OpenAI APIs.\
+\- Do not request, store, or expose credentials.\
+\- Do not change repository visibility.\
+\- Do not use destructive Git commands.\
+\- Do not claim that the push succeeded unless it was verified.\
+\
+Return a structured execution report and wait for my next instructions.

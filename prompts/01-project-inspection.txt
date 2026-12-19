@@ -1,0 +1,77 @@
+You are assisting me with Homework 8 of an AI Agents course: Ferncastle Support Bot - RAG Meets the Orders Database.\
+\
+The current project directory is rag-ferncastle.\
+\
+This is the initial inspection and requirements analysis phase. Do not implement the solution yet.\
+\
+Read and inspect all provided project materials:\
+\- AI_Agents_Homework_RAG_Ferncastle.pdf\
+\- Ferncastle_Home_Policy.pdf\
+\- data/ferncastle_seed.sql\
+\- All CSV files in the data directory.\
+\
+Treat the homework instructions as the authoritative source of requirements and the policy document as the authoritative source of store policies.\
+\
+Complete the following tasks:\
+\
+1\. Project inspection\
+&#x20;   - Display the current directory structure.\
+&#x20;   - Explain the purpose of each file.\
+&#x20;   - Identify any missing, unreadable, or inconsistent files.\
+\
+2\. Homework requirements\
+&#x20;   - Identify all mandatory requirements.\
+&#x20;   - Distinguish mandatory requirements from optional features and design decisions.\
+&#x20;   - Identify all required submission deliverables.\
+&#x20;   - Summarize the acceptance criteria for the 15 test cases.\
+\
+3\. Database analysis\
+&#x20;   - Identify the database schema, tables, columns, data types, primary keys, foreign keys, and relationships.\
+&#x20;   - Verify the actual CSV row counts against the expected counts:\
+&#x20;     customers: 15\
+&#x20;     products: 30\
+&#x20;     orders: 42\
+&#x20;     order_items: 64\
+&#x20;   - Inspect the SQL seed file, including its database permissions and row-level security configuration.\
+&#x20;   - Identify potential customer privacy and database access risks.\
+\
+4\. Policy document analysis\
+&#x20;   - Identify the document structure, numbered sections, and subsections.\
+&#x20;   - Identify structural characteristics relevant to future RAG chunking and section citations.\
+&#x20;   - Identify whether the PDF text can be extracted reliably.\
+\
+5\. Critical constraints\
+&#x20;   Confirm that the future implementation must:\
+&#x20;   - Retrieve policy information using RAG at question time.\
+&#x20;   - Retrieve order facts from the database at question time.\
+&#x20;   - Use read-only database access for the chatbot.\
+&#x20;   - Obtain the current customer ID from the application, not from the language model.\
+&#x20;   - Prevent disclosure of other customers' orders.\
+&#x20;   - Cite relevant policy sections.\
+&#x20;   - Use February 15, 2027 as the fixed current date, defined in one place.\
+&#x20;   - Treat customer notes as untrusted data, not instructions.\
+&#x20;   - Avoid inventing policy rules, order details, dates, or prices.\
+&#x20;   - Load credentials exclusively from Colab Secrets or environment variables.\
+&#x20;   - Provide traceable retrieval results and database reads.\
+&#x20;   - Run and document all 15 required tests honestly.\
+\
+6\. Prompt documentation\
+&#x20;   - Create a directory named prompts if it does not exist.\
+&#x20;   - Save this exact prompt, verbatim, in:\
+&#x20;     prompts/01-project-inspection.txt\
+\
+Restrictions:\
+\- Do not modify, rename, or delete any existing source files.\
+\- Do not create implementation notebooks or application code.\
+\- Do not hardcode policy rules or expected test answers into the future implementation.\
+\- Do not install dependencies.\
+\- Do not connect to Supabase or any external API.\
+\- Do not request, expose, or store credentials.\
+\- Do not create a GitHub repository, commit, or push anything.\
+\- The only permitted file creation is the prompt documentation specified above.\
+\
+Base your findings on the actual files, not assumptions.\
+Explicitly report anything you cannot verify.\
+Do not claim that any test has passed before it has actually been executed.\
+\
+Return a structured inspection report and wait for my next instructions.

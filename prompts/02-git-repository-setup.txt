@@ -1,0 +1,90 @@
+Continue working on Homework 8: Ferncastle Support Bot - RAG Meets the Orders Database.\
+\
+The initial project inspection has been completed.\
+\
+A new Supabase project named rag-ferncastle has been created, and the SQL seed file has been executed successfully.\
+\
+The following database row counts have been manually verified:\
+\- customers: 15\
+\- products: 30\
+\- orders: 42\
+\- order_items: 64\
+\
+A new empty private GitHub repository has also been created:\
+https\://github.com/mayatwito/rag-ferncastle.git\
+\
+Your current task is to prepare the local project for secure Git version control.\
+\
+1\. Inspect the current project directory and Git status.\
+&#x20;   \- Verify that Git is installed.\
+&#x20;   \- Verify that the current directory is the rag-ferncastle project root.\
+&#x20;   \- Check whether it is already a Git repository.\
+&#x20;   \- Check existing branches, commits, and remote configurations.\
+&#x20;   \- Ensure the project is not accidentally tracked by a parent repository.\
+\
+2\. Initialize Git if necessary.\
+&#x20;   \- Initialize the repository only if it does not already exist.\
+&#x20;   \- Use main as the intended primary branch.\
+&#x20;   \- Preserve any existing Git history.\
+\
+3\. Configure the GitHub remote.\
+&#x20;   \- Configure origin to point to:\
+&#x20;     https\://github.com/mayatwito/rag-ferncastle.git\
+&#x20;   \- Verify the remote configuration.\
+&#x20;   \- If an existing remote points elsewhere, stop and report the conflict instead of overwriting it.\
+\
+4\. Create or safely update a .gitignore file.\
+\
+&#x20;   Exclude:\
+&#x20;   \- Environment files containing credentials.\
+&#x20;   \- API keys, passwords, tokens, and credential files.\
+&#x20;   \- Python virtual environments.\
+&#x20;   \- Python cache files.\
+&#x20;   \- Jupyter notebook checkpoints.\
+&#x20;   \- Temporary files.\
+&#x20;   \- Local IDE settings.\
+&#x20;   \- Operating system-generated files.\
+&#x20;   \- Local logs that may contain sensitive information.\
+\
+&#x20;   Allow sanitized configuration templates such as .env.example.\
+\
+&#x20;   Preserve existing .gitignore rules.\
+&#x20;   Do not ignore required homework deliverables, notebooks, or prompt documentation.\
+\
+5\. Perform a security review.\
+&#x20;   \- Inspect files intended for future commits for exposed credentials.\
+&#x20;   \- Check whether sensitive files are already tracked.\
+&#x20;   \- Check notebook outputs and metadata for potential secret exposure.\
+&#x20;   \- Identify any files containing personal or confidential data that require review before uploading.\
+&#x20;   \- Never print secret values.\
+&#x20;   \- Do not modify the original homework materials.\
+\
+6\. Prompt documentation.\
+&#x20;   Save this exact prompt verbatim in:\
+&#x20;   prompts/02-git-repository-setup.txt\
+\
+7\. Verification.\
+&#x20;   Report:\
+&#x20;   \- Git version.\
+&#x20;   \- Repository root.\
+&#x20;   \- Current branch.\
+&#x20;   \- Configured remote.\
+&#x20;   \- Files created or modified.\
+&#x20;   \- Git status.\
+&#x20;   \- Security review findings.\
+&#x20;   \- Any issues requiring manual action.\
+&#x20;   \- Files proposed for the initial commit.\
+\
+Restrictions:\
+\- Do not implement the chatbot or RAG pipeline yet.\
+\- Do not create implementation notebooks.\
+\- Do not modify, rename, or delete original source files.\
+\- Do not connect to Supabase or OpenAI APIs.\
+\- Do not request or expose credentials.\
+\- Do not change GitHub repository visibility.\
+\- Do not stage, commit, or push files yet.\
+\- Do not overwrite existing Git history.\
+\- Do not use destructive Git commands.\
+\- Do not claim that checks succeeded unless they were actually performed.\
+\
+Return a structured report and wait for my approval before proceeding.
