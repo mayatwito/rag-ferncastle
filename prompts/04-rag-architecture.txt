@@ -1,0 +1,81 @@
+Continue Homework 8: Ferncastle Support Bot \- RAG Meets the Orders Database.\
+\
+The initial GitHub commit and push were completed successfully.\
+\
+Supabase project: rag-ferncastle\
+Existing schema: ferncastle\
+Verified tables and row counts:\
+\- customers: 15\
+\- products: 30\
+\- orders: 42\
+\- order_items: 64\
+\
+Current task: design the RAG indexing architecture and prepare a safe, reviewable database setup proposal.\
+\
+Read the local homework instructions, Ferncastle_Home_Policy.pdf, and the previous inspection report context.\
+\
+Use the class RAG example as conceptual guidance:\
+https\://github.com/ronihorowitz/rag-example\
+\
+Requirements:\
+\
+1\. Propose a RAG architecture using:\
+&#x20;   \- Python in Google Colab\
+&#x20;   \- OpenAI text-embedding-3-small\
+&#x20;   \- Supabase PostgreSQL with pgvector\
+&#x20;   \- A policy-chunks vector table\
+&#x20;   \- Semantic similarity retrieval\
+\
+2\. Analyze the policy structure and recommend:\
+&#x20;   \- A section-aware chunking strategy\
+&#x20;   \- Chunk size and overlap\
+&#x20;   \- How to preserve tables and their headers\
+&#x20;   \- How to preserve section numbers and page metadata\
+&#x20;   \- How to retrieve multiple related policy sections\
+&#x20;   \- An initial retrieval top-k value\
+\
+3\. Design a separate vector-storage schema or table that does not interfere with the existing ferncastle tables.\
+\
+4\. Prepare a SQL setup script in:\
+&#x20;   sql/01-rag-vector-setup.sql\
+\
+&#x20;   The script must:\
+&#x20;   \- Enable pgvector safely if needed.\
+&#x20;   \- Create only the required RAG storage objects.\
+&#x20;   \- Store text, embeddings, and source metadata.\
+&#x20;   \- Use the correct vector dimension for the selected embedding model.\
+&#x20;   \- Include an appropriate similarity-search approach.\
+&#x20;   \- Apply safe permissions and security defaults.\
+&#x20;   \- Avoid DROP, TRUNCATE, or destructive operations.\
+&#x20;   \- Never modify or delete existing order data.\
+\
+5\. Define a validation query to verify the new vector table after the script is eventually executed.\
+\
+6\. Create:\
+&#x20;   docs/01-rag-architecture.md\
+\
+&#x20;   Explain the architecture, choices, alternatives, trade-offs, and security assumptions.\
+\
+7\. Save this exact prompt verbatim to:\
+&#x20;   prompts/04-rag-architecture.txt\
+\
+Restrictions:\
+\- Do not execute SQL against Supabase yet.\
+\- Do not connect to Supabase or OpenAI.\
+\- Do not create notebooks or run embeddings yet.\
+\- Do not request or expose credentials.\
+\- Do not commit or push changes.\
+\- Do not modify existing source files.\
+\- Do not copy the policy rules into application code.\
+\- Verify current library and database syntax against available documentation where possible.\
+\- Clearly distinguish proposed design from verified functionality.\
+\
+Return:\
+\- Architecture summary.\
+\- Proposed chunking settings and justification.\
+\- Proposed database objects and permissions.\
+\- File paths created.\
+\- Validation and security considerations.\
+\- Any unresolved decisions or assumptions.\
+\
+Stop after preparing the files and wait for review.

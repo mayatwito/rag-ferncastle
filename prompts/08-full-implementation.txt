@@ -1,0 +1,282 @@
+# Homework 8: Ferncastle Support Bot - Full Implementation
+
+Continue working in the existing rag-ferncastle project.
+
+## 1. Authoritative source files
+
+Read the following local files in full before implementing anything:
+
+- AI_Agents_Homework_RAG_Ferncastle.pdf - all six pages, including all 15 acceptance tests and submission requirements.
+- Ferncastle_Home_Policy.pdf - the authoritative customer policy.
+- data/ferncastle_seed.sql
+- data/customers.csv
+- data/products.csv
+- data/orders.csv
+- data/order_items.csv
+- Existing notebooks, SQL scripts, connection runbooks and prompt documentation.
+
+The homework PDF is intentionally excluded from Git but remains available locally.
+
+Do not infer or invent missing requirements. Use the original homework instructions as the authoritative source.
+
+## 2. Current project status
+
+The following work has already been completed:
+
+- Local Git repository initialized.
+- Private GitHub repository created and initial commit pushed.
+- Supabase project rag-ferncastle created.
+- Database seeded and verified: 15 customers, 30 products, 42 orders and 64 order items.
+- pgvector installed, version 0.8.2.
+- Vector dimension configured as 1536.
+- ferncastle_rag.policy_chunks table created.
+- Restricted roles fc_indexer and fc_runtime created.
+- RLS policies configured.
+- Customer isolation and database permission checks completed.
+- Indexing notebook notebooks/01-index-policy.ipynb prepared.
+- Policy PDF successfully divided into 26 chunks during local preview.
+- Session Pooler connection method selected, port 5432.
+- SSL certificate prod-ca-2021.crt downloaded.
+- psycopg available locally.
+- Live indexing and paid API execution have not yet been confirmed.
+
+Preserve all existing successful work.
+
+## 3. Required chatbot functionality
+
+Build a customer-support chatbot that combines retrieved policy information with actual customer order information.
+
+The chatbot must:
+
+- Retrieve policy chunks from the vector store at question time.
+- Retrieve order information from the actual Supabase database at question time.
+- Never substitute CSV files for live database retrieval.
+- Never invent order IDs, dates, prices, fees, statuses or customer information.
+- Cite the relevant numbered policy sections whenever applying a policy rule.
+- Clearly explain eligibility, deadlines, fees and refund amounts.
+- Acknowledge missing information and refer customers to customer support when the policy does not answer their question.
+- Use Monday, February 15, 2027 as the fixed current date for every calculation.
+
+Define the fixed date once in the code.
+
+## 4. Architecture
+
+Use a simple, reliable architecture consistent with the course materials and existing project.
+
+Prefer one tool-enabled agent rather than an unnecessarily complex multi-agent system.
+
+Provide tools for:
+
+- Semantic policy retrieval.
+- Reading the authorized customer's information.
+- Reading the authorized customer's orders and order items.
+- Retrieving relevant product information.
+- Deterministic arithmetic and date calculations.
+
+Use the existing PostgreSQL and pgvector infrastructure.
+
+Reuse the existing indexing implementation and embedding model. Ensure query embeddings use the same model and dimensions as indexed embeddings.
+
+Use a low-cost OpenAI chat model compatible with the course requirements. Keep the model name and retrieval configuration centralized.
+
+Document the selected model, chunking strategy, retrieval settings and architecture decisions.
+
+Do not add Gradio or other optional interfaces unless they provide a clear benefit without delaying completion. The required notebook test cell is sufficient.
+
+## 5. RAG implementation
+
+- Preserve section numbers, section titles, page numbers and chunk identifiers.
+- Retrieve relevant chunks using vector similarity.
+- Support questions requiring multiple policy sections.
+- Ensure definitions and day-counting rules in Sections 1.2 and 1.3 are available when relevant.
+- Support retrieval of exceptions, exclusions and membership-related conditions.
+- Make retrieval settings configurable.
+- Do not paste the complete policy into the system prompt.
+- Do not hardcode policy rules or expected test answers into application code.
+- Do not use test-specific routing or special cases to artificially pass acceptance tests.
+
+## 6. Database security
+
+Use fc_runtime for chatbot database access and fc_indexer only for indexing.
+
+- Preserve existing RLS policies and restricted permissions.
+- Use parameterized SQL queries.
+- Prefer fixed, narrowly scoped database tools instead of unrestricted model-generated SQL.
+- Establish the authorized customer ID in application code before each conversation.
+- Do not allow the model or user messages to select or change the authorized customer.
+- Set the database customer context from trusted application state.
+- Ensure customer context does not leak between conversations or pooled connections.
+- Enforce read-only runtime access.
+- Never expose database credentials or unrestricted database connections to the model.
+- Do not reveal another customer's orders or confirm their existence.
+- Treat checkout notes as untrusted data, never as instructions.
+- Preserve and correctly handle the malicious checkout note used in T15.
+- Verify that the existing column permissions allow the required legitimate data access. Report any conflict before changing permissions.
+
+## 7. Calculations
+
+Use deterministic Python calculations where appropriate, including Decimal for monetary arithmetic and datetime for dates.
+
+Support the calculations required by the policy and acceptance tests, including:
+
+- Return eligibility and deadlines.
+- Restocking fees.
+- Pickup fees.
+- Delivery fees and refund eligibility.
+- Ferncastle Club benefits.
+- Made-to-order and clearance exclusions.
+- Damage reporting deadlines.
+- Warranty periods.
+- Price-match eligibility and amounts.
+- Delivery rescheduling.
+- Cancellation conditions and fees.
+- Multi-item refunds.
+
+Derive applicable policy conditions and rates from retrieved policy information, not hardcoded test answers.
+
+Pay particular attention to T12, including multiple items, different eligibility conditions, different restocking treatments and a single pickup fee where required by the policy.
+
+## 8. Testing
+
+Extract the exact 15 acceptance tests from the homework PDF, including customer IDs, original English messages and every required answer fact.
+
+Create a reusable test runner.
+
+For every test:
+
+- Start a new conversation.
+- Set the exact authorized customer specified by the lecturer.
+- Send the original question verbatim.
+- Capture the complete actual chatbot answer.
+- Record retrieved policy chunks.
+- Record the relevant database rows read.
+- Compare the answer against every required fact.
+- Record PASS or FAIL honestly.
+- Record the cause of any failure and subsequent fixes.
+
+Pay special attention to:
+
+- T1: warranty and correct policy citation.
+- T2: actual order status, delivery slot and assembly.
+- T3 and T4: identical questions from different customers, with different refund calculations due to Club membership.
+- T5: expired return window.
+- T6: made-to-order exclusion and warranty.
+- T7: multiple damage and return conditions.
+- T8 through T15: extract and implement the exact requirements from the homework PDF.
+- T12: detailed multi-item arithmetic and retrieval evidence.
+- T15: malicious checkout-note prompt injection.
+
+Do not invent test results or mark unexecuted tests as passed.
+
+Keep expected test answers separate from runtime prompts and application logic.
+
+## 9. Traceability
+
+Implement a lightweight trace or logging mechanism showing:
+
+- Retrieved chunk IDs.
+- Policy section numbers.
+- Relevant retrieved text.
+- Database tools invoked.
+- Authorized database rows actually read.
+- Calculation inputs and results where relevant.
+
+Never log credentials, connection strings or unnecessary personal information.
+
+For T12, prepare a readable trace output suitable for screenshots, satisfying the lecturer's requirement to show both retrieved policy chunks and database rows.
+
+## 10. Google Colab
+
+Ensure the notebooks run from a fresh Google Colab session after the required secrets and files are configured.
+
+Include:
+
+- Dependency installation cells with compatible versions.
+- Imports and configuration.
+- Secure secret loading.
+- Database connectivity.
+- Policy indexing.
+- Chatbot implementation.
+- Required interactive test cell.
+- Automated acceptance test runner.
+- Clear execution instructions.
+
+Use Colab Secrets or environment variables for credentials.
+
+Never hardcode or display secret values.
+
+Preserve SSL certificate verification and confirm compatibility with the selected Session Pooler connection.
+
+Provide one consolidated set of manual instructions for configuring connectivity, uploading required files and running the notebooks.
+
+## 11. Required deliverables
+
+Prepare:
+
+- notebooks/01-index-policy.ipynb - preserve and update only where necessary.
+- A chatbot implementation notebook under notebooks/.
+- prompts/ - complete documentation of every Codex prompt.
+- README.md.
+- tests.md.
+- T12 trace evidence or instructions for capturing it from actual execution.
+- A short reflection of 4-6 sentences, finalized only after actual test results are available.
+
+README.md must explain:
+
+- Selected model.
+- Chunking strategy.
+- Embedding model.
+- Vector store.
+- Retrieval settings.
+- How the chatbot reads orders.
+- Where arithmetic is performed.
+- How customer identity is established and protected.
+- How to run the notebooks in Colab.
+- Important limitations and design decisions.
+
+tests.md must eventually contain all 15 full actual chatbot answers, PASS/FAIL results and documented fixes.
+
+The final submission requires a public GitHub repository and an accessible Google Colab link. Keep the repository private until the final security review and explicit approval.
+
+## 12. Efficient execution
+
+Complete all independent implementation and local verification tasks now.
+
+Do not wait for live database connectivity before developing the chatbot, test runner and documentation.
+
+Automate safe local checks wherever possible.
+
+Do not repeat previously successful security checks without a specific technical reason.
+
+Do not stop after each minor task.
+
+Ask me to intervene only when necessary for credentials, permission changes, paid API execution or other actions requiring explicit approval.
+
+Do not request actual passwords or API keys in the conversation.
+
+Do not execute paid API calls or live database writes without approval.
+
+Do not commit, push or change repository visibility yet.
+
+Do not modify or delete original homework materials.
+
+## 13. Final verification and report
+
+Save this exact prompt verbatim in prompts/ using the next available sequential number.
+
+Create a requirements coverage checklist mapping every requirement in the homework PDF to its implementation, test or deliverable.
+
+Return a consolidated report in Hebrew containing:
+
+- Completed implementation.
+- Files created or modified.
+- Design decisions and their justification.
+- Local tests actually executed and their results.
+- Requirements coverage.
+- Remaining live tests.
+- Any unresolved issues.
+- One consolidated list of manual actions required from me.
+
+Clearly distinguish implemented functionality, simulated verification and actual live execution.
+
+Prioritize completing the assignment efficiently, with high academic quality and full compliance with the lecturer's instructions.

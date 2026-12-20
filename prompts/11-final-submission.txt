@@ -1,0 +1,34 @@
+Continue Homework 8 through final submission.
+
+
+
+Read the original homework PDF and inspect the existing project, notebooks, prompts and documentation. Preserve all completed work.
+
+
+
+I authorize you to proceed autonomously with all remaining implementation, debugging, testing and documentation tasks.
+
+1. Resolve the current credential-input failure. Do not repeat the unsuccessful PowerShell process. Use the authenticated Supabase connection where possible and provide a simpler secure credential setup.
+2. Complete the activation of the restricted database roles without weakening database security.
+3. Complete the policy indexing using real OpenAI embeddings and Supabase.
+4. Verify and execute the support chatbot notebook.
+5. Run all 15 official homework tests using the exact customer IDs, questions and expected results specified in the assignment.
+6. Fix any failures and rerun the affected tests.
+7. Produce actual retrieval and database trace evidence for T12.
+8. Complete README.md, tests.md, the required reflection, and prompt documentation.
+9. Verify that the notebooks run in a fresh Google Colab session once secrets are configured.
+10. Perform the final credential security review, commit and push the completed project, and prepare the required submission links.
+
+Keep all credentials out of prompts, code, Git history and notebook outputs. Do not fabricate test results or evidence.
+
+
+
+Do not ask for repeated approvals or intermediate confirmations. Group any unavoidable manual actions into one concise set of instructions in Hebrew. Proceed automatically with everything else.
+
+
+
+Keep the repository private until the final security review and obtain confirmation before making it public.
+
+
+
+Save this prompt in the prompts directory.

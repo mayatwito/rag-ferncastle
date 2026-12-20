@@ -64,3 +64,7 @@ logs/
 !*.ipynb
 !prompts/*.txt
 /AI_Agents_Homework_RAG_Ferncastle.pdf
+
+# Private Colab evaluation exports
+ferncastle-review*.json
+T12-private.html

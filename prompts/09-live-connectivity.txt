@@ -1,0 +1,50 @@
+I have reviewed and approved the local implementation report.
+
+
+
+Proceed with live connectivity and execution preparation.
+
+
+
+The priority is to complete the assignment efficiently without compromising security, correctness or the lecturer's requirements.
+
+1. Resume from the PowerShell connectivity step.
+2. Reuse the installed psycopg library and downloaded prod-ca-2021.crt certificate. Do not install psql unless technically necessary.
+3. Prepare a secure local helper for configuring restricted database role passwords through hidden interactive input.
+4. Provide consolidated instructions for enabling fc_indexer and subsequently fc_runtime, with explicit approval before changing each role.
+5. Preserve all existing RLS policies and restricted database permissions.
+6. Guide me through configuring the three Colab Secrets:
+   - OPENAI_API_KEY
+   - FERNCASTLE_INDEX_DSN
+   - FERNCASTLE_RUNTIME_DSN
+7. Provide exact instructions for uploading the notebooks, policy PDF and required SSL certificate to Colab.
+8. Guide me through preview, connection verification and live indexing.
+9. Estimate API costs before paid execution and request approval.
+10. After successful indexing, verify that all 26 expected chunks exist without duplicates.
+11. Verify live chatbot connectivity.
+12. After approval for paid execution, run all 15 original acceptance tests, using the exact questions and customer IDs from the homework PDF.
+13. Evaluate every actual answer against the lecturer's acceptance criteria.
+14. Diagnose and correct any failures without hardcoding expected answers.
+15. Generate actual T12 trace evidence showing retrieved policy chunks and database rows.
+16. Finalize tests.md and the required 4-6 sentence reflection based on actual results.
+
+Additional requirements:
+
+- Verify that the T15 protection satisfies the exact assignment requirements, including whether the malicious note must actually be read.
+- Verify that the selected chat model is available and compatible with the implemented API.
+- Do not repeat the 19 completed manual database security checks without technical justification.
+- Do not expose credentials in commands, prompts, logs, notebooks or outputs.
+- Do not weaken TLS verification or database security.
+- Do not fabricate test results.
+- Do not commit, push or change repository visibility until the final review.
+- Save this exact prompt using the next available sequential filename in prompts/.
+
+Automate everything that can safely be automated.
+
+
+
+Provide all remaining manual connectivity instructions together in Hebrew, with exact commands and clear explanations of where to execute them.
+
+
+
+Do not stop after every minor action. Stop only when my intervention or explicit approval is necessary.

@@ -1,0 +1,134 @@
+Continue working on Homework 8: Ferncastle Support Bot - RAG Meets the Orders Database.\
+\
+The RAG vector setup SQL has been successfully executed in Supabase.\
+\
+Manually verified results:\
+\- pgvector version: 0.8.2\
+\- Vector extension schema: extensions\
+\- Embedding type: vector(1536)\
+\- RLS enabled: true\
+\- RAG table: ferncastle_rag.policy_chunks\
+\- Policy count: 0\
+\- Chunk count: 0\
+\
+The original database row counts have been verified again:\
+\- customers: 15\
+\- products: 30\
+\- orders: 42\
+\- order_items: 64\
+\
+Current task: prepare secure database permissions and connection configuration for the Google Colab indexing notebook and support agent.\
+\
+1\. Review the original homework instructions, previous architecture document, existing SQL setup, and class example.\
+\
+Ensure that the proposed connection method complies with the actual homework requirements.\
+\
+2\. Design secure database access.\
+\
+Separate the indexing process from the runtime support agent.\
+\
+The indexing process should have only the permissions necessary to:\
+\- Read existing policy chunks.\
+\- Insert policy chunks.\
+\- Update existing policy chunks when necessary.\
+\
+The runtime agent should have only the permissions necessary to:\
+\- Retrieve policy chunks.\
+\- Retrieve authorized order-related information.\
+\
+The runtime agent must not be able to:\
+\- Insert, update, or delete order records.\
+\- Modify policy chunks.\
+\- Create or drop database objects.\
+\- Execute arbitrary model-generated SQL.\
+\- Access unrelated schemas or sensitive customer information.\
+\
+Use parameterized queries and narrowly scoped database access.\
+\
+Do not use postgres administrator credentials for the runtime agent.\
+\
+3\. Prepare a database permissions script:\
+\
+sql/02-database-permissions.sql\
+\
+Requirements:\
+\- Follow the principle of least privilege.\
+\- Preserve existing database objects and records.\
+\- Configure appropriate RLS policies.\
+\- Avoid exposing private schemas unnecessarily.\
+\- Do not grant unrestricted access to anon or authenticated roles.\
+\- Avoid SECURITY DEFINER unless strictly necessary and explicitly justified.\
+\- Do not include real passwords or credentials.\
+\- Include permission validation queries.\
+\- Include negative tests for unauthorized operations.\
+\
+Do not execute the script yet.\
+\
+4\. Design the Google Colab secrets configuration.\
+\
+Use google.colab.userdata to retrieve secrets at runtime.\
+\
+Define the exact secret names required for:\
+\- OpenAI API access.\
+\- Indexing database connection.\
+\- Runtime database connection.\
+\
+Determine the appropriate Supabase connection method for Google Colab, considering IPv4 compatibility, connection pooling, TLS, and pgvector support.\
+\
+Never hardcode or print credentials.\
+\
+5\. Prepare a sanitized configuration template:\
+\
+.env.example\
+\
+Include placeholders only.\
+\
+Verify that actual environment files and credentials are excluded by .gitignore.\
+\
+6\. Prepare documentation:\
+\
+docs/02-secure-connections.md\
+\
+Include:\
+\- Exact manual setup instructions.\
+\- Where to obtain the required connection information.\
+\- How to create and configure Colab secrets.\
+\- The distinction between indexing and runtime permissions.\
+\- Required Python dependencies.\
+\- Connection validation procedure.\
+\- Expected results and troubleshooting.\
+\- Security limitations and assumptions.\
+\
+7\. Save this exact prompt verbatim in:\
+\
+prompts/05-secure-connections.txt\
+\
+8\. Verify the proposed configuration against current official documentation where available.\
+\
+Clearly distinguish verified facts from assumptions.\
+\
+Restrictions:\
+\- Do not execute SQL against Supabase.\
+\- Do not connect to external APIs.\
+\- Do not create real credentials.\
+\- Do not request or expose secret values.\
+\- Do not create implementation notebooks yet.\
+\- Do not generate embeddings.\
+\- Do not modify original homework files.\
+\- Do not commit or push changes.\
+\- Do not change GitHub repository visibility.\
+\- Do not implement policy rules as hardcoded application logic.\
+\- Do not overengineer beyond the homework requirements.\
+\
+If the homework requires a different connection method, report the conflict and propose a compatible secure solution.\
+\
+Return a structured report containing:\
+\- Recommended connection architecture.\
+\- Database permission matrix.\
+\- Exact Colab secret names.\
+\- Files created or modified.\
+\- Manual actions required from me.\
+\- Security considerations.\
+\- Unresolved decisions.\
+\
+Stop and wait for my approval.

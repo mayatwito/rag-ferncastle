@@ -1,0 +1,18 @@
+Complete Homework 8 strictly according to the lecturer's original assignment, lecture materials and demonstrated workflow.
+
+- Use the existing Supabase project, OpenAI, GitHub and Google Colab.
+- Follow the original assignment PDF as the authoritative source for every requirement.
+- Reuse the implementation and database setup already completed.
+- Use Colab Secrets directly, as requested by the lecturer.
+- Do not introduce custom graphical interfaces, PowerShell workflows or unnecessary infrastructure.
+- Preserve required security, customer isolation and read-only database access.
+- Complete real RAG indexing, run all 15 official tests, fix failures and collect genuine T12 evidence.
+- Complete all required submission files, prompt documentation, reflection and links.
+- Avoid redundant checks and intermediate approvals.
+- Give me exact, simple Hebrew instructions only for actions that genuinely require my involvement.
+
+Prioritize meeting the lecturer's grading requirements, correctness, simplicity and rapid completion. Do not add features or complexity beyond the assignment.
+
+
+
+Save this prompt and proceed.

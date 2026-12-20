@@ -1,0 +1,54 @@
+Continue working on Homework 8: Ferncastle Support Bot - RAG Meets the Orders Database.
+
+
+
+I have reviewed and approved the secure indexing preparation report.
+
+
+
+Proceed with secure connectivity and live indexing preparation.
+
+## Current task
+
+1. Review the existing indexing notebook and secure connection runbook.
+2. Preserve the existing database security model, RLS policies and restricted permissions.
+3. Provide precise, beginner-friendly, step-by-step instructions for enabling login for fc_indexer only.
+4. Verify the recommended connection method against current official Supabase documentation.
+5. Check whether psql is installed locally. If it is unavailable, provide a secure alternative that does not expose credentials in SQL Editor history, terminal commands, logs or project files.
+6. Consolidate any remaining necessary security checks. Do not repeat previously completed manual SQL checks without a specific technical justification.
+7. Guide me through obtaining the Session Pooler connection details and configuring the following Google Colab Secrets:
+   - OPENAI_API_KEY
+   - FERNCASTLE_INDEX_DSN
+8. Provide exact instructions for opening notebooks/01-index-policy.ipynb in Google Colab and uploading Ferncastle_Home_Policy.pdf.
+9. Guide me through running preview mode and then check mode.
+10. Verify the expected results:
+    - 26 policy chunks.
+    - Correct database role.
+    - Verified TLS connection.
+    - 0 existing chunks and 26 missing chunks, assuming the table remains empty.
+11. Explain the expected cost of generating the embeddings before requesting approval for index mode.
+12. Save this exact prompt verbatim in prompts/07-secure-connectivity.txt.
+
+## Restrictions
+
+- Do not enable login for fc_runtime yet.
+- Do not weaken RLS or existing database permissions.
+- Do not use administrator credentials in the notebook.
+- Never request, print, store or expose actual secret values.
+- Do not allow future chatbot users or the language model to change the authorized customer context.
+- Do not execute paid API calls or insert live records until explicitly approved.
+- Do not rerun the database seed or existing migrations.
+- Do not commit or push changes yet.
+- Keep the GitHub repository private.
+- Preserve all original homework materials.
+- Clearly distinguish actual verification results from expected results.
+
+Provide instructions in Hebrew, one actionable step at a time. Assume I have no prior experience with psql, database connections or Google Colab Secrets.
+
+
+
+Minimize manual work and automate safe local checks wherever possible.
+
+
+
+Start with the first required action only and wait for my confirmation before continuing.
