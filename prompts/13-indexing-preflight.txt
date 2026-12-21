@@ -1,0 +1,9 @@
+Colab indexing failed with the error: "Stopped during read-only preflight - details suppressed."
+
+Fix the exact cause and provide a corrected Colab cell with safe diagnostics for missing secrets, connection URI, authentication, SSL and permissions.
+
+The fc_indexer role is already active, and the vector table contains zero chunks.
+
+Do not expose credentials, reset passwords, restart the project or repeat completed setup steps.
+
+Continue directly toward completing the lecturer's requirements. Save this prompt in the prompts directory.
