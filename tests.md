@@ -3,20 +3,31 @@
 **First Colab run: 2 failed, 13 not run.** Both requests returned HTTP 400 after
 policy retrieval. The original handler discarded the error code and parameter.
 The revised request omits optional reasoning effort and records sanitized
-generation errors. A live rerun is needed to establish the outcome.
+generation errors. The next run generated an incomplete T1 answer and stopped before T2.
 
 ## T1 · C-113 · FAIL
 
 > How long is the warranty on the reclining mechanism of a sofa?
 
-- [ ] 5 years from delivery
+- [x] 5 years from delivery
 - [ ] manufacturing defects
 - [ ] wear and misuse excluded
-- [ ] Section 7.1
+- [x] Section 7.1
 
 Actual answer: I couldn't verify the information. Please contact customer care.
 
 Retrieved 8 policy chunks. The fallback supplied none of the required facts.
+
+**Second attempt (FAIL, checklist above)**
+
+The warranty on the reclining mechanism of a sofa is **5 years**, counted from the delivery date. (Section 7.1)
+
+If you need help checking whether a specific problem is covered, customer care can review the details.
+
+The trace included both the coverage terms in Section 7.1 and the exclusions
+in Section 7.2. The answer omitted both despite retrieving them. The revised
+instructions ask the agent to combine table entries with surrounding conditions
+and applicable exclusions. Live verification of this change is pending.
 
 ## T2 · C-104 · FAIL
 

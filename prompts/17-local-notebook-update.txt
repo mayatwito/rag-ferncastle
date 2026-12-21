@@ -1,0 +1,7 @@
+Do not attempt browser automation. Edit the local notebook 02-support-agent.ipynb directly.
+
+Complete the previously requested improvements to answer completeness and enable all 15 tests in one execution without intermediate review pauses.
+
+Validate the updated notebook, save the prompt, commit and push the changes, and tell me when the corrected notebook is ready to upload to Colab.
+
+I will run it manually in Colab. Do not repeat completed setup steps.

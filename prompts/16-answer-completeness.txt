@@ -1,0 +1,7 @@
+The OpenAI generation issue is resolved. T1 returned the correct 5-year warranty from delivery and cited Section 7.1, but omitted manufacturing-defect coverage and exclusions for wear and misuse.
+
+Improve answer completeness using the retrieved policy sections, without hardcoding test answers.
+
+Remove the manual review pause after T1 and allow all 15 tests to run automatically in a single execution. Record actual results, fix failures and complete the submission.
+
+Do not repeat previous connection or indexing steps. Save this prompt.

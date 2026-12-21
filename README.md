@@ -1,7 +1,7 @@
 # Ferncastle Support Bot
 
 A Colab homework project combining a seven-page customer policy with
-customer-scoped PostgreSQL facts. **Indexing verified in Supabase. T1 and T2 failed during generation. The rerun starts with a T1 wording and retrieval check before T2 through T15.** Keep the repository private until the final security review and approval.
+customer-scoped PostgreSQL facts. **Indexing verified in Supabase. The suite runs all 15 cases before review, subject to the spending limit.** Keep the repository private until the final security review and approval.
 The two notebooks are self-contained. No GitHub credential or Data API exposure
 is required.
 
@@ -80,7 +80,7 @@ fresh Python CPU sessions. Dependencies are installed in each first code cell.
    the role, TLS, RLS, index and model access before paid requests. Each
    conversation starts fresh. The estimated spend guard uses uncached rates.
    The suite stops after two consecutive execution errors or a budget stop.
-5. The last cell displays T12 and downloads ferncastle-review-retry.json. If the
+5. The last cell displays T12 and downloads ferncastle-review-suite.json. If the
    browser blocks the download, use the Files panel or download_evidence().
    Capture the T12 output with screenshots of the retrieved sections and
    joined database rows. Keep the full JSON private and out of Git.
