@@ -17,7 +17,7 @@ location indicates implementation only. No live acceptance result is implied.
 | §3, design rationale and choices, Codex prompts | README and prompts/ | Prepared |
 | §§3–4, test cell, new conversations, exact messages and facts | 02 single-question cell, CASES, RUBRIC, run_suite | Input extraction verified |
 | §4, any-answer troubleshooting and trace | sample["trace"], evidence, per-turn retrieval and calculation records | Mocked only |
-| §4, all facts, dollars and rounding | tests.md, review and export_report | 0/15 live |
+| §4, all facts, dollars and rounding | tests.md, review and export_report | 2 failed, 13 not run |
 | §5, own indexing code and fresh setup | 01 and README | Fresh Colab run pending |
 | §6, discussion questions | README arithmetic, context, identity and notes. Diagnose misses via evidence. | Design recorded |
 | §§7–8, public repository, accessible Colab links | README release instructions | Pending authorization |

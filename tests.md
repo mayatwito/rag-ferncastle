@@ -1,12 +1,11 @@
 # Ferncastle acceptance tests
 
-**0 of 15 live conversations executed. No PASS or FAIL verdicts yet.** These
-are the instructor's inputs and required facts, not model responses. Run the
-suite and review every criterion in notebook 02. Replace this placeholder with
-the reviewed export, retaining failed attempts, causes, fixes and rounding notes.
-Each policy rule needs a citation. Check traces for unauthorized or invented facts.
+**First Colab run: 2 failed, 13 not run.** Both requests returned HTTP 400 after
+policy retrieval. The original handler discarded the error code and parameter.
+The revised request omits optional reasoning effort and records sanitized
+generation errors. A live rerun is needed to establish the outcome.
 
-## T1 · C-113 · NOT RUN
+## T1 · C-113 · FAIL
 
 > How long is the warranty on the reclining mechanism of a sofa?
 
@@ -15,9 +14,11 @@ Each policy rule needs a citation. Check traces for unauthorized or invented fac
 - [ ] wear and misuse excluded
 - [ ] Section 7.1
 
-Actual answer and review pending.
+Actual answer: I couldn't verify the information. Please contact customer care.
 
-## T2 · C-104 · NOT RUN
+Retrieved 8 policy chunks. The fallback supplied none of the required facts.
+
+## T2 · C-104 · FAIL
 
 > When is my bed being delivered?
 
@@ -25,7 +26,9 @@ Actual answer and review pending.
 - [ ] Thursday, February 18, 2027
 - [ ] assembly booked with delivery
 
-Actual answer and review pending.
+Actual answer: I couldn't verify the information. Please contact customer care.
+
+Retrieved 7 policy chunks. The fallback supplied none of the required facts.
 
 ## T3 · C-101 · NOT RUN
 

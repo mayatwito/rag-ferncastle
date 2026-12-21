@@ -1,0 +1,11 @@
+The live Colab run failed on T1 and T2 with "OpenAI request rejected." The remaining 13 tests were not run.
+
+Supabase connectivity, TLS, RLS, vector retrieval and embeddings are working correctly.
+
+Inspect the attached ferncastle-review\.json and the actual OpenAI generation request. Identify the rejected API parameter or configuration using sanitized error diagnostics.
+
+Fix the generation request, verify T1 first, then run all 15 official tests and complete the submission.
+
+Do not change Supabase, repeat indexing, reset credentials or rebuild the project. Provide the exact corrected Colab cell or updated notebook.
+
+Save this prompt.
