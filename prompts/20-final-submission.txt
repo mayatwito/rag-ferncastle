@@ -1,0 +1,17 @@
+All 11 targeted tests passed the official acceptance criteria. Together with the four previously successful tests, all 15 tests have successful live evidence.
+
+
+
+Finalize the homework submission now:
+
+- Complete tests.md with the actual answers and results for all 15 tests, documenting the different runs honestly.
+- Complete README.md and the required 4–6 sentence reflection.
+- Produce T12 screenshots from the genuine successful retrieval and database trace.
+- Ensure all required Codex prompts are saved.
+- Perform the final security review.
+- Commit and push the final project.
+- I approve changing the GitHub repository to public after the security review.
+- Verify the public GitHub and Colab links.
+- Provide a final submission checklist and the exact links I need to submit.
+
+Avoid unnecessary reruns or additional features. Do not fabricate results or restart completed work. Save this prompt.

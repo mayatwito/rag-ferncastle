@@ -1,0 +1,7 @@
+`Do not publish the repository yet. I do not want my personal Gmail address exposed.
+
+Replace my personal email throughout Git commit history with my GitHub noreply address. Check all branches, tags, commit metadata, prompts and repository files.
+
+Preserve all project files and keep a private local backup before rewriting history. Verify that the personal email is no longer present in the history that will be published.
+
+Only then proceed with making the repository public and completing the submission.

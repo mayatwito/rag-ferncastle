@@ -1,0 +1,27 @@
+Review the latest live results and fix the remaining failures.
+
+
+
+The deterministic calculation for T12 now correctly produces $480.65, but the answer-generation or validation stage returns a generic failure.
+
+
+
+Diagnose and fix the exact causes of T4, T5, T7, T8, T12 and T15 failing with "Check the current stage and evidence." Preserve security checks, but do not reject valid evidence-based answers unnecessarily.
+
+
+
+Also fix:
+
+- T6: include the applicable defect warranty periods.
+- T9: clearly state that the entire order can still be cancelled with the correct $2,497 refund.
+- T11: explain that mattresses have no restocking fee regardless of Club membership.
+
+Preserve the successful answers. Use deterministic calculations and retrieved evidence without hardcoding official test answers.
+
+
+
+Provide a targeted rerun of only the unsuccessful or incomplete tests to minimize time and API cost. Complete all submission deliverables after successful verification.
+
+
+
+Do not repeat indexing, database setup or credential configuration. Save this prompt.

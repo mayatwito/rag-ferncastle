@@ -1,0 +1,23 @@
+All 15 live tests executed. Review the attached ferncastle-review-suite.json against every official acceptance criterion in the homework PDF.
+
+
+
+Fix the root causes, not individual answers:
+
+- Ensure customer-specific questions always retrieve the relevant order records before answering.
+- Retrieve all applicable policy sections, including exceptions, exclusions, Club benefits and contact information.
+- Validate calculation parameters against retrieved policy evidence and actual order facts, particularly T3, T4 and T12.
+- Ensure the model uses the correct delivery dates, deadlines, item eligibility, membership status, fees and quantities.
+- Prevent irrelevant or unsupported claims and verify answer completeness before responding.
+- Correct the unnecessary incorrect damage deadline in T15.
+- Preserve read-only access, RLS, customer isolation and prompt-injection protection.
+
+Do not hardcode test answers or copy policy rules into the code. Keep genuine RAG and database retrieval.
+
+
+
+Update the local notebook, preserve the original test evidence, run local regression checks, save this prompt, and provide the final updated notebook for a consolidated Colab run.
+
+
+
+After valid live results, complete all lecturer-required deliverables and prepare the public GitHub and Colab submission links.

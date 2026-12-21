@@ -1,0 +1,5 @@
+בעת הפעלת fc_indexer התקבלה השגיאה:
+
+Stopped at project or confirmation - details hidden. Check role state before retrying.
+
+בדוק את הסיבה האפשרית לעצירה בקוד של enable_login.py, ודא את מצב התפקיד לפני ניסיון חוזר והנחה אותי כיצד להמשיך. אל תחזור על בדיקות שאינן רלוונטיות לתקלה ואל תשנה הרשאות קיימות.
