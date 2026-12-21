@@ -6,11 +6,11 @@ location indicates implementation only. No live acceptance result is implied.
 | Source and criterion | Evidence or next check | State |
 |---|---|---|
 | §§1–2, 5, own project, seed and four supplied counts | Owner reported 15/30/42/64 and RLS isolation. Keep seed untouched. | Owner verified |
-| §§1–3, PDF split, embeddings, vector storage | Notebook 01, source hash, manifest, atomic insert and readback | 26 chunks local, live pending |
+| §§1–3, PDF split, embeddings, vector storage | Notebook 01, source hash, manifest, atomic insert and readback | 26 distinct sections verified live, 1536 dimensions |
 | §§1–3, retrieve at question time, no rule copy | 02 policy, SIM, BY_SECTION and CORE | Implemented |
 | §§1–3, live order facts only, no invented values | 02 PROFILE, ORDERS, grounded_numbers, trace review | Live review pending |
-| §§1–4, read-only, application identity, privacy | 02 runtime_db, GUARD, read, ID guard, T13 | Owner RLS checks, runtime pending |
-| §§1–4, untrusted notes, missing policy and escalation | Boolean presence only, agent instructions, T14–15 | Implemented |
+| §§1–4, read-only, application identity, privacy | 02 runtime_db, GUARD, read, ID guard, T13 | Runtime LOGIN and ACLs verified, Colab connection pending |
+| §§1–4, untrusted notes, missing policy and escalation | Bounded, isolated note classification, agent instructions, T14–15 | Implemented |
 | §§2–3, single fixed date and low-cost model | 02 TODAY and CHAT | Implemented |
 | §3, precise section citations, no whole-policy prompt | 02 respond checks references against hits | Semantic review pending |
 | §§3, 5, 8, secrets only and no exposure in history | Per-notebook Colab Secrets, TLS, empty outputs | Final history review pending |

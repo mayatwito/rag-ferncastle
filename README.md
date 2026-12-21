@@ -1,8 +1,7 @@
 # Ferncastle Support Bot
 
 A Colab homework project combining a seven-page customer policy with
-customer-scoped PostgreSQL facts. **Live indexing and the acceptance suite are
-pending.** Keep the repository private until the final security review and approval.
+customer-scoped PostgreSQL facts. **Indexing verified in Supabase. Live acceptance tests pending.** Keep the repository private until the final security review and approval.
 The two notebooks are self-contained. No GitHub credential or Data API exposure
 is required.
 
@@ -74,17 +73,17 @@ fresh Python CPU sessions. Dependencies are installed in each first code cell.
    Review the 26 units. In the last cell set MODE to "index" and run that cell.
    It checks the connection before embedding missing units. Rerun with "check"
    and expect 26 verified, 0 missing. Repeated runs skip existing records.
-4. After runtime login is enabled, run 02 with LIVE and RUN_ALL initially off.
-   Set CHECK_CONNECTION and CHECK_MODELS to True and rerun the configuration
-   cell to verify role, index and model visibility. The interactive question
-   cell uses an operator-selected APP_CUSTOMER. To run the entire suite directly,
-   set LIVE = True immediately above RUN_ALL = True in the suite cell and
-   execute it once. Model calls are billable. The notebook tracks estimated
-   uncached usage and reserves response costs before each request.
-5. Run the evidence cell and capture screenshots of the actual T12 output,
-   including the joined order rows, retrieved sections and arithmetic. Use
-   evidence("T1") etc. for other cases. Run download_evidence() in a new cell
-   for a private JSON export. Do not commit raw traces.
+4. The project owner has completed indexing and runtime login is enabled.
+   In a fresh Colab session open notebook 02. Enable its three Secrets, set
+   RUN_ALL to True in the **last** cell, and choose Runtime → Run all.
+   Leave LIVE off to skip the separate interactive question. The suite checks
+   the role, TLS, RLS, index and model access before paid requests. Each
+   conversation starts fresh. The estimated spend guard uses uncached rates.
+   The suite stops after two consecutive execution errors or a budget stop.
+5. The last cell displays T12 and downloads ferncastle-review.json. If the
+   browser blocks the download, use the Files panel or download_evidence().
+   Capture the T12 output with screenshots of the retrieved sections and
+   joined database rows. Keep the full JSON private and out of Git.
 6. Review each answer against all criteria. In the last cell enable review()
    and export_report() to export tests.md. Keep earlier failures, fixes and
    rounding explanations. Use run_suite({"T3"}) for targeted reruns without

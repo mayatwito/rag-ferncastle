@@ -1,0 +1,11 @@
+Policy indexing completed successfully in Google Colab.
+
+Actual output:\
+fc_indexer verified | TLS verify-full | RLS active | distinct manifest keys | dimensions 1536\
+Inserted: 26 Verified: 26 Dimensions: 1536
+
+Activate fc_runtime using the existing Vault password, verify its restricted permissions, and proceed directly to the chatbot notebook and all 15 official homework tests.
+
+Provide exact consolidated Hebrew instructions for the remaining Colab steps. Complete all required submission deliverables and save this prompt.
+
+Do not repeat the indexing or previous setup checks unnecessarily.
